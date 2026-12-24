@@ -8,5 +8,5 @@ export const siteInfo = {
   phone: "+57 317 579 6600",
   email: "iangelmanuel02@gmail.com",
   city: "Barranquilla, Atlántico",
-  twitter: "@iangelmanuel"
+  twitter: "@iangeldm"
 }

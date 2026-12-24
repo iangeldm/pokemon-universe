@@ -169,7 +169,7 @@ Información de contacto extraída del proyecto:
 - URL: https://pokeworld.com.co
 - Email: iangelmanuel02@gmail.com
 - Dirección: Barranquilla, Atlántico
-- Twitter: @iangelmanuel
+- Twitter: @iangeldm
 
 Si necesitas más información sobre el autor o quieres colaboración directa, usa el email anterior.
 
