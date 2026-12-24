@@ -1,178 +1,125 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="112" height="112" alt="Pokemon Universe logo">
+
 # Pokemon Universe
 
-[![version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](https://img.shields.io)
-[![license: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](./LICENSE)
-[![deploy: Vercel](https://img.shields.io/badge/deploy-Vercel-black?style=flat-square)](https://vercel.com)
+### Every Pokémon TCG expansion, its cards and their market prices
 
-Bienvenido a Pokemon Universe — una web construida con Astro y React para explorar detalles de cartas, sets y estadísticas del universo Pokémon.
+[![CI](https://github.com/iangeldm/pokemon-universe/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/iangeldm/pokemon-universe/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.2.0-10B981)](CHANGELOG.md)
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)](https://gsap.com/)
+[![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
-Este README detalla TODO lo necesario para entender, desarrollar, testear y desplegar el proyecto.
+[**Getting started**](#getting-started) &nbsp;•&nbsp;
+[**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
+[**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
+[**Support**](#support-the-project)
 
-## Contenido
+<!-- Preview image: add it here, 880 px wide -->
 
-- Descripción general
-- Características principales
-- Stack tecnológico y dependencias clave
-- Estructura del proyecto
-- Scripts disponibles
-- Instalación y desarrollo local (Windows / PowerShell)
-- Producción y despliegue (Vercel)
-- APIs y fuentes de datos
-- Convenciones y decisiones arquitectónicas
-- Cómo contribuir
-- Contacto y licencia
+</div>
 
-## Descripción general
+---
 
-Pokemon Universe es un sitio informativo para aficionados a Pokémon. Provee visualizaciones, detalles de cartas (pokémon-tcg), métricas de mercado y componentes reutilizables. Está optimizado para ser desplegado como sitio estático y usa integraciones modernas como React dentro de Astro.
+## What it is
 
-Público objetivo: desarrolladores, coleccionistas y fans que quieran explorar datos y tendencias de cartas Pokémon.
+A website to explore the Pokémon Trading Card Game: browse the expansions, open one
+to see its cards, and check each card's attacks, stats and prices.
 
-## Características principales
+- **Expansions** in pages of 20, generated at build time.
+- **Each expansion and each card** is rendered on demand and cached at the edge for a day.
+- **Market data**: price trends and distribution in charts, for normal, holo and reverse holo.
+- **Dark and light mode**, and cards that react to the pointer.
 
-- Listado y filtrado de cartas Pokémon.
-- Páginas de detalle por carta y por expansión.
-- Visualizaciones de precio (trend, distribución) usando `recharts`.
-- Páginas estáticas optimizadas (Astro) y componentes interactivos (React).
-- Integración con `pokemon-tcg-sdk-typescript` para modelado de datos.
-- Temas y utilidades con Tailwind CSS y componentes de `shadcn`.
+## Stack
 
-## Stack tecnológico
+[Astro](https://astro.build/) renders the pages on Vercel and [React](https://react.dev/)
+handles the interactive parts. [Tailwind CSS](https://tailwindcss.com/) with
+[shadcn/ui](https://ui.shadcn.com/) does the interface,
+[Recharts](https://recharts.org/) the charts and [GSAP](https://gsap.com/) the motion.
+The data comes from the [Pokémon TCG API](https://pokemontcg.io/), through a client that
+retries failed requests (`src/libs/pokemon-api.ts`), and the exchange rate from
+[Frankfurter](https://frankfurter.dev/). There are no environment variables.
 
-- Framework principal: Astro (v5.x)
-- UI: React (v19.x) integrado via `@astrojs/react`
-- Estilos: Tailwind CSS
-- Librerías y utilidades clave:
-  - `pokemon-tcg-sdk-typescript` — cliente/definiciones para datos de cartas
-  - `recharts` — gráficas y visualizaciones
-  - `gsap` — animaciones
-  - `lucide-react` — íconos
-  - `atropos` — efectos 3D/tilt
-  - `clsx`, `class-variance-authority` — utilidades de clases
+## Getting started
 
-Dependencias completas y versiones están en `package.json`.
+Requirements:
 
-## Estructura del proyecto (resumen)
+- **Node.js** 26.13.0 or later (the version is in `.nvmrc`)
+- **pnpm** 12.30.1 (set in `packageManager`; don't use npm or yarn)
 
-Raíz del repositorio (las rutas están en `src/`):
-
-- `public/` — activos estáticos (imágenes, fuentes)
-- `src/pages/` — páginas y endpoints de Astro (ej. `index.astro`, rutas dinámicas)
-- `src/layouts/` — layout principal (`Layout.astro`)
-- `src/components/` — componentes React/ASTRO organizados por feature (UI, pokemon-card-data, ui-shadcn...)
-- `src/styles/` — CSS global (Tailwind)
-- `src/constant/` — constantes del sitio (ej. `site-info.ts`)
-- `src/lib/` — utilidades y helpers (ej. `utils.ts`)
-- `src/pages/api/` — endpoints server-side (ej. `currency-converter.ts`)
-- `types/` — tipos TypeScript para respuestas y modelos
-
-Una vista rápida de los directorios clave ya existentes:
-
-`src/components/pokemon-card-data/` — contenedor de módulos que gestionan la presentación (stats, mercado, set, ataques, etc.)
-
-## Scripts (extraídos de `package.json`)
-
-- `pnpm dev` — Ejecuta el servidor de desarrollo de Astro.
-- `pnpm build` — Construye la web para producción (carpeta `dist/`).
-- `pnpm preview` — Previsualiza la build localmente.
-- `pnpm astro` — Acceso a comandos del CLI de Astro.
-
-Ejemplo de uso en PowerShell (desde la raíz del repo):
-
-```powershell
+```bash
+git clone https://github.com/iangeldm/pokemon-universe.git
+cd pokemon-universe
 pnpm install
 pnpm dev
 ```
 
-Nota: este proyecto usa pnpm como gestor (ver `pnpm-lock.yaml` y `pnpm-workspace.yaml`). Si prefieres `npm` o `yarn`, las tareas son similares, pero algunos lockers o scripts podrían requerir ajustes.
+| Command               | What it does                                  |
+| --------------------- | --------------------------------------------- |
+| `pnpm dev`            | Development server on `http://localhost:4321` |
+| `pnpm build`          | Production build                              |
+| `pnpm preview`        | Serve the production build locally            |
+| `pnpm check`          | Type check                                    |
+| `pnpm sync`           | Regenerate Astro's types                      |
+| `pnpm eslint`         | Lint                                          |
+| `pnpm eslint:fix`     | Lint and fix                                  |
+| `pnpm prettier`       | Format the code                               |
+| `pnpm prettier:check` | Check the formatting without writing          |
 
-## Configuración local (Windows / PowerShell)
+## Structure
 
-1. Instalar dependencias (pnpm recomendado):
-
-```powershell
-pnpm install
+```text
+src/
+├── components/   shared · ui · ui-shadcn · magicui
+├── config/       site.ts: identity and SEO
+├── features/     home · expansions · cards
+├── layouts/      Layout.astro
+├── libs/         API client, formatters and utilities
+└── pages/        routes and the currency endpoint
 ```
 
-2. Iniciar servidor de desarrollo:
+## Documentation
 
-```powershell
-pnpm dev
-```
+| Document                             | Contents                                           |
+| ------------------------------------ | -------------------------------------------------- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute: bugs, branches, commits and PRs |
+| [`SECURITY.md`](SECURITY.md)         | How to report a vulnerability privately            |
+| [`CHANGELOG.md`](CHANGELOG.md)       | History of changes                                 |
 
-3. Construir para producción:
+## Support the project
 
-```powershell
-pnpm build
-pnpm preview
-```
+If Pokemon Universe is useful to you, you can buy me a coffee or give the repo a star ⭐.
 
-Si tu consola no reconoce `pnpm`, instala Node.js (v18+ recomendado) y luego instala pnpm globalmente:
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Pokemon%20Universe-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
-```powershell
-npm install -g pnpm
-```
+## License
 
-## Producción y despliegue
+Code released under the [MIT](LICENSE) license. Pokémon, its characters, card images
+and logos belong to Nintendo, Creatures Inc. and GAME FREAK inc. This is a fan project
+without any relation to them.
 
-Este proyecto está configurado para ser desplegado en Vercel (ver `astro.config.mjs` que incluye el adaptador `@astrojs/vercel`). Recomendación de despliegue:
+## Author
 
-1. Conecta el repositorio a Vercel.
-2. En Vercel, la build command por defecto será `pnpm build` y la carpeta de salida es la que Astro crea por defecto (`dist`).
-3. Asegúrate de usar la versión de Node que soporte las dependencias (recomiendo Node 18+).
+**Angel De La Torre**
 
-## APIs y fuentes de datos
+- GitHub: [@iangeldm](https://github.com/iangeldm)
+- LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
+- X: [@iangeldm](https://x.com/iangeldm)
+- Website: [angeldm.dev](https://angeldm.dev)
 
-- `pokemon-tcg-sdk-typescript` se usa para modelar y ayudar a consumir datos de cartas.
-- Hay un endpoint local ejemplo en `src/pages/api/currency-converter.ts` para conversión de moneda.
+---
 
-Si planeas integrar una API externa (por ejemplo la API oficial de Pokémon o APIs de precios/mercado), documenta las variables de entorno necesarias y permisos en esta sección.
+<div align="center">
 
-## Convenciones y decisiones arquitectónicas
+If anything in this repo helped you, leave a star ⭐
 
-- Astro para páginas estáticas y rutas; React para interactividad en componentes.
-- Tailwind como framework de diseño y `shadcn` para patrones UI reutilizables.
-- Código TypeScript cuando es crítico (tipos en `types/` y archivos `.ts/.tsx`).
-- Alias de paths configurados por `components.json` (ej.: `components` -> `@/components`).
+A project by [Angel DM](https://angeldm.dev)
 
-## Componentes y módulos destacados
-
-- `src/components/pokemon-card-data/` — componentes que organizan data de cartas (Stats, Market, Set, Attacks).
-- `src/components/ui-shadcn/` — implementación de componentes UI basados en shadcn.
-- `src/components/pokemon-tcg/` — vistas específicas para grid y cartas (`PokemonCards.astro`, `PokemonGrid.astro`).
-
-## Buenas prácticas para cambios
-
-- Mantener componentes pequeños y reutilizables.
-- Añadir tests o snapshots cuando se cambie la lógica de datos.
-- Documentar nuevos endpoints en `src/pages/api/`.
-
-## Cómo contribuir
-
-1. Haz fork y crea una rama descriptiva: `feature/mi-nueva-funcion`.
-2. Crea un PR describiendo claramente el cambio y por qué es necesario.
-3. Asegúrate que los cambios visuales incluyan capturas o enlaces a previews.
-4. Para cambios grandes, abre un issue antes de implementarlos para discutir el diseño.
-
-Para las pautas detalladas de contribución, PR templates y checklist, consulta `CONTRIBUTING.md` en la raíz del repositorio.
-
-## Problemas comunes y solución rápida
-
-- Error: `pnpm` no encontrado — instala pnpm globalmente con `npm install -g pnpm`.
-- Fallo en build por dependencias — verifica versiones Node (usar la versión recomendada) y limpia `node_modules` / lockfile si es necesario.
-
-## Contacto y créditos
-
-Información de contacto extraída del proyecto:
-
-- Nombre del sitio: Pokemon Universe
-- URL: https://pokeworld.com.co
-- Email: iangelmanuel02@gmail.com
-- Dirección: Barranquilla, Atlántico
-- Twitter: @iangeldm
-
-Si necesitas más información sobre el autor o quieres colaboración directa, usa el email anterior.
-
-## Licencia
-
-Este proyecto está licenciado bajo la licencia MIT. Consulta el archivo `LICENSE` para el texto completo.
+</div>

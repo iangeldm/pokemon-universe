@@ -1,4 +1,4 @@
-import type { FrankFurterApiResponse } from "@/types/frank-furter-response"
+import type { FrankFurterApiResponse } from "@/features/cards/types/frank-furter-response"
 import type { APIRoute } from "astro"
 
 export const prerender = false
@@ -8,7 +8,7 @@ export const POST: APIRoute = async ({ request }) => {
     const dataRequest = await request.json()
 
     const res = await fetch(
-      `https://api.frankfurter.app/latest?amount=${dataRequest}&from=EUR&to=USD`
+      `https://api.frankfurter.dev/v1/latest?amount=${dataRequest}&from=EUR&to=USD`
     )
     const dataRes = (await res.json()) as FrankFurterApiResponse
 

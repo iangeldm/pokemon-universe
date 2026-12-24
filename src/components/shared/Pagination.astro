@@ -1,10 +1,10 @@
 ---
 import type { Page } from "astro"
-import type { PokemonTCG } from "pokemon-tcg-sdk-typescript"
+import type { ExpansionsDatum } from "@/features/expansions/types/expansions"
 import PaginationButtons from "../ui/PaginationButtons.astro"
 
 type Props = {
-  page: Page<PokemonTCG.Set>
+  page: Page<ExpansionsDatum>
   className?: string
 }
 

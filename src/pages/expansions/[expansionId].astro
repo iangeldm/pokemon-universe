@@ -1,30 +1,26 @@
 ---
-import type { GetStaticPaths } from "astro"
 import Layout from "@/layouts/Layout.astro"
 import { Image } from "astro:assets"
 import TitleGradient from "@/components/ui/TitleGradient.astro"
-import PokemonCards from "@/components/pokemon-tcg/PokemonCards.astro"
-import type { ExpansionsReponse } from "@/types/expansions"
+import PokemonCards from "@/features/expansions/components/PokemonCards.astro"
 import NotFoundImage from "@/assets/not-found-card.jpg"
-import type { ExpansionCardResponse } from "@/types/expansion-card-response"
+import { getExpansion, getExpansionCards } from "@/libs/pokemon-api"
 
-export const getStaticPaths = (async () => {
-  const data = await fetch("https://api.pokemontcg.io/v2/sets")
-  const expansions: ExpansionsReponse = await data.json()
+// Rendered on demand and cached at the edge: there are more than 170 expansions
+// and the API is too unstable to request all of them in every build.
+export const prerender = false
 
-  return expansions.data.map((expansion) => ({
-    params: { expansionId: expansion.id },
-    props: { expansion }
-  }))
-}) satisfies GetStaticPaths
+const { expansionId = "" } = Astro.params
+const expansion = await getExpansion(expansionId)
 
-const { expansion } = Astro.props
+if (!expansion) return new Response("Expansión no encontrada", { status: 404 })
 
-const dataExpansionCards = await fetch(
-  `https://api.pokemontcg.io/v2/cards?q=set.id:${expansion.id}`
+const cards = await getExpansionCards(expansion.id)
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, s-maxage=86400, stale-while-revalidate=604800"
 )
-const expansionCards =
-  (await dataExpansionCards.json()) as ExpansionCardResponse
 ---
 
 <Layout>
@@ -55,7 +51,7 @@ const expansionCards =
 
   <section class="mx-auto mt-10 max-w-screen-lg p-5 pb-0 sm:p-0 sm:pb-10">
     <article class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-      {expansionCards.data.map((card) => (
+      {cards.map((card) => (
         <PokemonCards card={card} />
       ))}
     </article>

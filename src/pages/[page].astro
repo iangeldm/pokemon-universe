@@ -1,18 +1,18 @@
 ---
 import type { GetStaticPaths } from "astro"
-import { PokemonTCG } from "pokemon-tcg-sdk-typescript"
 import Layout from "@/layouts/Layout.astro"
-import PokemonGrid from "@/components/pokemon-tcg/PokemonGrid.astro"
+import PokemonGrid from "@/features/expansions/components/PokemonGrid.astro"
 import Pagination from "@/components/shared/Pagination.astro"
 import TitleGradient from "@/components/ui/TitleGradient.astro"
 import { Button } from "@/components/ui-shadcn/button"
 import { Input } from "@/components/ui-shadcn/input"
 import { SelectComponent } from "@/components/ui/SelectComponent"
+import { getExpansions } from "@/libs/pokemon-api"
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const pokemonsAllSets = await PokemonTCG.getAllSets()
+  const expansions = await getExpansions()
 
-  return paginate(pokemonsAllSets, {
+  return paginate(expansions, {
     pageSize: 20
   })
 }) satisfies GetStaticPaths

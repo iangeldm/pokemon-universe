@@ -1,5 +1,5 @@
 ---
-import { siteInfo } from "@/constant/site-info"
+import { SITE } from "@/config/site"
 
 interface Props {
   title?: string
@@ -7,7 +7,7 @@ interface Props {
   image?: string | undefined
 }
 
-const { title: siteTitle, description: siteDesc, image: siteImage } = siteInfo
+const { title: siteTitle, description: siteDesc, image: siteImage } = SITE.seo
 
 const {
   title = siteTitle,
@@ -62,7 +62,7 @@ const {
 
 <meta
   property="og:url"
-  content={siteInfo.url}
+  content={new URL(Astro.url.pathname, SITE.seo.url).href}
 />
 <meta
   property="og:type"
@@ -78,15 +78,15 @@ const {
 />
 <meta
   property="og:image"
-  content={image}
+  content={new URL(image, SITE.seo.url).href}
 />
 <meta
   property="og:locale"
-  content="es_CO"
+  content={SITE.seo.locale}
 />
 <meta
   property="og:site_name"
-  content={siteInfo.title}
+  content={SITE.info.name}
 />
 
 <meta
@@ -96,11 +96,11 @@ const {
 
 <meta
   name="twitter:site"
-  content={siteInfo.twitter}
+  content={SITE.author.twitterHandle}
 />
 <meta
   name="twitter:creator"
-  content={siteInfo.twitter}
+  content={SITE.author.twitterHandle}
 />
 <meta
   name="twitter:title"

@@ -1,13 +1,19 @@
 ---
-import type { PokemonCardResponse } from "@/types/pokemon-card-response"
 import Layout from "@/layouts/Layout.astro"
-import PokemonInfoCard from "@/sections/pokemon-card/PokemonInfoCard.astro"
+import PokemonInfoCard from "@/features/cards/sections/PokemonInfoCard.astro"
+import { getCard } from "@/libs/pokemon-api"
 
 export const prerender = false
 
-const { pokemonCardId } = Astro.params
-const data = await fetch(`https://api.pokemontcg.io/v2/cards/${pokemonCardId}`)
-const { data: pokemon } = (await data.json()) as PokemonCardResponse
+const { pokemonCardId = "" } = Astro.params
+const pokemon = await getCard(pokemonCardId)
+
+if (!pokemon) return new Response("Carta no encontrada", { status: 404 })
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, s-maxage=86400, stale-while-revalidate=604800"
+)
 
 const isTrainerCard = pokemon.supertype === "Trainer"
 const badgeVariant = pokemon.types?.at(0)?.toLocaleLowerCase() ?? "default"
