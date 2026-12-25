@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for reporting. **Don't include keys, tokens or personal data.**
-        If it's a vulnerability, don't open an issue: follow [SECURITY.md](https://github.com/iangeldm/pokemon-universe/blob/master/SECURITY.md).
+        If it's a vulnerability, don't open an issue: follow [SECURITY.md](https://github.com/iangeldm/pokemon-universe/blob/main/SECURITY.md).
   - type: textarea
     id: description
     attributes:

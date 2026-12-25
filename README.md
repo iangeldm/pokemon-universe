@@ -6,7 +6,7 @@
 
 ### Every Pokémon TCG expansion, its cards and their market prices
 
-[![CI](https://github.com/iangeldm/pokemon-universe/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/iangeldm/pokemon-universe/actions/workflows/ci.yml)
+[![CI](https://github.com/iangeldm/pokemon-universe/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/pokemon-universe/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.2.0-10B981)](CHANGELOG.md)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)

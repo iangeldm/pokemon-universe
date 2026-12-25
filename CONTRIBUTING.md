@@ -5,13 +5,13 @@
 ## Flujo de trabajo recomendado
 
 1. Haz fork del repositorio.
-2. Crea una rama descriptiva basada en `master`:
+2. Crea una rama descriptiva basada en `main`:
 
    - feature: `feature/descripcion-corta`
    - fix: `fix/descripcion-corta`
 
 3. Haz commits atómicos y con mensajes claros en inglés o español (ej. `feat: añadir componente PokemonCard`).
-4. Abre un Pull Request hacia `master` con descripción del cambio, capturas si aplica y notas de testing.
+4. Abre un Pull Request hacia `main` con descripción del cambio, capturas si aplica y notas de testing.
 
 ## Requisitos antes de enviar un PR
 

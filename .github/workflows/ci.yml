@@ -9,9 +9,9 @@ concurrency:
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 # Actions pinned by commit SHA, with the tag in the comment. Node comes from .nvmrc.
